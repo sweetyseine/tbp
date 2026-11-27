@@ -806,7 +806,21 @@ textarea[data-r]{font-family:"Exposants","Source Sans 3","Segoe UI",system-ui,sa
 .pw-pop .pw-ok{font:inherit;font-size:15px;font-weight:700;color:#fff;background:#00778a;border:0;border-radius:8px;
   padding:4px 12px;cursor:pointer}
 @media print{.pw-l{display:none!important}}
-</style><style>.q .pw-l{display:none!important}.q:focus-within .pw-l{display:flex!important;margin:6px 0 4px}</style></head>
+</style><style>.q .pw-l{display:none!important}.q:focus-within .pw-l{display:flex!important;margin:6px 0 4px}</style><style>
+.ong.situ{position:relative}
+.surl-bar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:-4px 0 8px}
+.ong.situ:has(>.zb) .surl-bar{padding-right:44px}
+.surl-b{font:700 16px/1.2 "Source Sans 3","Segoe UI",sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;
+  border:2px solid #00778a;background:#fff;color:#00596a;display:inline-flex;align-items:center;gap:7px}
+.surl-b svg{width:18px;height:18px;flex:none}
+.surl-b.on{background:#fde047;border-color:#a16207;color:#422006}
+.surl-b:focus-visible{outline:3px solid #00778a;outline-offset:2px}
+.ong.situ.surl-on .situ-g{cursor:text}
+.ong.situ.surl-on .situ-g mark.surl{cursor:pointer}
+mark.surl{background:#fde047;color:inherit;border-radius:3px;padding:0 1px;box-decoration-break:clone;
+  -webkit-box-decoration-break:clone}
+@media print{.surl-bar{display:none!important}mark.surl{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head>
 <body>
 <script>
 (function(){
@@ -2236,5 +2250,79 @@ var marq=document.querySelectorAll("[data-pw],[data-ix]");for(i=0;i<marq.length;
  marq[i].removeAttribute("data-ix");}
 tout();
 new MutationObserver(tout).observe(document.documentElement,{childList:true,subtree:true});
-})();</script><script>(function(){function ranger(){document.querySelectorAll('.q .pw-l').forEach(function(l){var q=l.closest('.q'),t=q&&q.querySelector('textarea[data-r]');if(t&&t.nextElementSibling!==l)t.parentNode.insertBefore(l,t.nextSibling);});}var x=null;new MutationObserver(function(){clearTimeout(x);x=setTimeout(ranger,60);}).observe(document.body,{childList:true,subtree:true});setTimeout(ranger,300);})();</script></body>
+})();</script><script>(function(){function ranger(){document.querySelectorAll('.q .pw-l').forEach(function(l){var q=l.closest('.q'),t=q&&q.querySelector('textarea[data-r]');if(t&&t.nextElementSibling!==l)t.parentNode.insertBefore(l,t.nextSibling);});}var x=null;new MutationObserver(function(){clearTimeout(x);x=setTimeout(ranger,60);}).observe(document.body,{childList:true,subtree:true});setTimeout(ranger,300);})();</script><script>
+(function(){
+"use strict";
+var STYLO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h6l10-10-6-6L4 14v6z" fill="#fde047" '
+          + 'stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 5l6 6" stroke="currentColor" '
+          + 'stroke-width="2"/></svg>';
+function poserBoutons(){
+  document.querySelectorAll(".ong.situ").forEach(function(s){
+    if(s.querySelector(".surl-bar")) return;
+    var g = s.querySelector(".situ-g"); if(!g) return;
+    var bar = document.createElement("div"); bar.className = "surl-bar";
+    bar.innerHTML = '<button type="button" class="surl-b surl-m" aria-pressed="false">' + STYLO + 'Surligner</button>'
+                  + '<button type="button" class="surl-b surl-x">Tout effacer</button>';
+    s.insertBefore(bar, g);
+  });
+}
+function zone(n){ var e = n && (n.nodeType === 1 ? n : n.parentNode); return e && e.closest ? e.closest(".ong.situ.surl-on .situ-g") : null; }
+function enlever(m){
+  var p = m.parentNode; while(m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize();
+}
+function surligner(){
+  var sel = window.getSelection(); if(!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+  var r = sel.getRangeAt(0), g = zone(r.commonAncestorContainer);
+  if(!g){ var a = zone(r.startContainer), b = zone(r.endContainer); g = (a && a === b) ? a : null; }
+  if(!g) return;
+  var w = document.createTreeWalker(g, NodeFilter.SHOW_TEXT, {acceptNode: function(n){
+    if(!n.nodeValue.trim() || !r.intersectsNode(n)) return NodeFilter.FILTER_REJECT;
+    var e = n.parentNode;
+    if(e.closest("svg,button,.surl-bar,mark.surl")) return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT; }});
+  var l = []; while(w.nextNode()) l.push(w.currentNode);
+  l.forEach(function(n){
+    var d = 0, f = n.nodeValue.length;
+    if(n === r.startContainer) d = r.startOffset;
+    if(n === r.endContainer) f = r.endOffset;
+    if(d >= f) return;
+    var x = n; if(d > 0) x = n.splitText(d);
+    if(f - d < x.nodeValue.length) x.splitText(f - d);
+    if(!x.nodeValue.trim()) return;
+    var m = document.createElement("mark"); m.className = "surl";
+    x.parentNode.insertBefore(m, x); m.appendChild(x);
+  });
+  sel.removeAllRanges();
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest && e.target.closest(".surl-b");
+  if(b){
+    e.stopPropagation(); e.preventDefault();
+    var s = b.closest(".ong.situ");
+    if(b.classList.contains("surl-m")){
+      var on = !s.classList.contains("surl-on");
+      s.classList.toggle("surl-on", on); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    } else {
+      s.querySelectorAll("mark.surl").forEach(enlever);
+    }
+    return;
+  }
+  var m = e.target.closest && e.target.closest(".ong.situ.surl-on mark.surl");
+  if(m && window.getSelection().isCollapsed){ e.stopPropagation(); enlever(m); }
+}, true);
+/* souris : on surligne quand le bouton est relâché ; doigt : quand la sélection ne bouge plus */
+document.addEventListener("mouseup", function(e){ if(zone(e.target)) setTimeout(surligner, 0); });
+var t = null;
+document.addEventListener("selectionchange", function(){
+  clearTimeout(t);
+  var sel = window.getSelection();
+  if(!sel || sel.isCollapsed || !zone(sel.anchorNode)) return;
+  t = setTimeout(function(){ if(!document.querySelector(":active")) surligner(); }, 900);
+});
+poserBoutons();
+document.addEventListener("DOMContentLoaded", poserBoutons);
+new MutationObserver(poserBoutons)
+  .observe(document.documentElement, {childList: true, subtree: true});
+})();
+</script></body>
 </html>
