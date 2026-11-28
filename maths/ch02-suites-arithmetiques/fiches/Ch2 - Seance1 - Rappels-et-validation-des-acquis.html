@@ -866,6 +866,7 @@ textarea[data-r]{font-family:"Exposants","Source Sans 3","Segoe UI",system-ui,sa
 .ong.situ{position:relative}
 .surl-bar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:-4px 0 8px}
 .ong.situ:has(>.zb) .surl-bar{padding-right:44px}
+.ong.situ[data-surl="non"] .surl-bar{display:none!important}
 .surl-b{font:700 16px/1.2 "Source Sans 3","Segoe UI",sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;
   border:2px solid #00778a;background:#fff;color:#00596a;display:inline-flex;align-items:center;gap:7px}
 .surl-b svg{width:18px;height:18px;flex:none}
@@ -881,7 +882,7 @@ mark.surl{background:#fde047;color:inherit;border-radius:3px;padding:0 1px;box-d
 <script>
 (function(){
 "use strict";
-var VER = {"s1-1/Ex. 1": {"*": {"s": "dGJwX2NoMDJ8czEtMS9FeC4gMQ==", "i": "pbxbcl0lzU16ApDo", "d": "3KZWaFCwC0ux5eDUrF141WQHvXiy/XKVizncMKDeRsx8H1LnjPJG67MIGrwiysalwrFba6bLNncp6t4DLGMeqD6bKqLWFw5ZhEuxDBWJsK+FV4IE8GV0lb0wJ+htABHZY1S9HeyN2GvD1hNiDWRrGz/LwDZmjaF92BMoKQ4V+c0BrM6sfFlWgb2Gq6YoMqhAsTE6KqG16ct2fDGUjpvhk5ki4Wy7PjBJ8gYuxCX0yk+fdLXpVmL3Nwq+KEgGAoNxpMOo6uF7vMHTrVNuu77BiV0sDQZXFs4ZH4+XZ7WYOo4tLP62KF2URNpRMAXFE7ddcO4E35gSoaNKrzloYY2TKBe2TScp9Cgu+msjHED2XassZ5hnrlg4g8mi2ZGUDD5SB89cT2ZbMmfb7q8WaAuD9XecWybKq6VPzl1TT94W4Ezf/M96pVygcZqaryrUBLDB/bhMcn8M/1RPS83+FyvdIMVkV+YURvo6dFm3Yl6sJcfghQwJ42ANGMsRZmqGoHB5dJdNL1lAuLnm03GnUsHq4YE1AefEqPDopDPmw9CFxwycfaNxECbEig8HI9uifIE1k1oDZbttafzuPOtIjCQDe59u6ndJ/NrsYwAh2104oAV+cDfGpfKCmvoe7NpGYXAZt5eNDkIRYeBAlBKOxRCc5F5nY6d2hraqUa24J+C4MCwf7O7EMMVJaEE4SEtAjhJ4lAvtqR98dhuonaIlF1oOCCfjUAsHHOlMBWRAjkz59G7ckJPk0y4Gy7npcNHWFckiEyNEUvlcl3MCLwlbL8G6aeJmrtW0GX3yv0/JF6/jEF2FlC5y5iGq75/wmCbOaIodi3dQIk+Hb0QE5Y3blf0hwZzfQet2fZ01E8703rIalUFLuXEFGlzkfJE+fsSmcxvxi+tkX7Pjaxtw13NZJm7xnuw+2NqBBi6A1FJtQQ+XghWPzNod/8PoHGYXuxWhJg7rIeXLBrwM6gcfAD8smAxZs6CtHQW4WENVJ9fDmlHLo8YRY75I6wXLPU81PxCz/0xkTrnQEplSQUOHlJB1Oh74pXZgoMO2oSYVerh/G6Sep/OBNSz+U1vpXBfzVtH1RWudCsBpRwwuDViatiRfDRM10SlNGrv7EWPYNh5HR7nO/oNaZHW8q6FNXjBu5Skk5ARS+MeRSqmbySVxSpqPzTZC97kwewq4v0KrWL3X1+clbQazvmhaHCLSwQCuTWBjNCDh2/cw/4ROMzCHStqfg846Dl/fr1Ic+aKJt7QVibKcynCqdkg1JVTCmKr5zanShffH7w==", "n": 60000}}}, IDC = "ver_tbp_ch02_s1-1";
+var VER = {"s1-1/Ex. 1": {"*": {"s": "dGJwX2NoMDJ8czEtMS9FeC4gMQ==", "i": "tv+ke2QVsG0P8CtZ", "d": "CxQ5oj4aIpWukZLy5/FQQaZfAkkOZQnY2AwCZ0EJptBGIooW5sl/cp+l5jPg5dNVwcvkpM98Vl75WIhKaaRlX0Ua5MrQoiPgwDf8/9uDsrr+tzpLnOf+yAmX8zcI+DPJIxdvgsvDXF5Yij79yF6SyJikjJd1/xkMN+BgX0WKnNLnXrFevE5gfiTWOc371+C8NTBxPYkJ+c2rxXnVzGyQ23bb4bKT9+znlU/J9q62+sDGSY3pywxSMsJqXAZS3fkh+pHUjYrkVHwtBz7fo1uLLMP/r1aYoCbhgVXgACBx3PNcOcZ+y7YkWP+k1XOdl1gHzMJ6/H03zfyud5ATE+dSzkMoioncgum9XVHYN9aVTeNByhMqNcS6suG+9e/63KLK6W7QK1Hv3b+FAMaubxaiYgF3Reusyn4s7Kfjkfb7khWHOTTZg3JSb5DNkZW8lPk9rYo1F8EalQxr+PlXpu8afj5poG/BwHIj7f2JsjJCSuaXFq90GBWtq1Gz6k8AmnHsfsx4cbtKZjyT0lrAaoN+SUbJLqnNiKqNC93gVm/GHdQPTPTUS3ht3uNLyd7litDGmTuiMtCVLfF6sebQYFGQwVoAYO50k+KivwzUaYyuYP+pgYcH2qyJgNVo4yCvOdBpC2hc1s+ZCRa422mQSKvZu9ikys6Q6nH4wEE9zxDHi3pBGkyBPh6yrbEt9EPfu+JRONlNEKiFQ3iTleudZ8eH3amghwKa6JE8JQy9bZD2Te10wgSKfOoqfXFp/7A8bNGCURg1SF+zH+dL7fh6RSUCcwTcEvNV7wDaE5WTBV4VGN4Te9+m8L9BTTQv0jJpgmUhcoS0pUP0i8jX3V0vWT1urWHZEw23rZAgRAVgIeX16RTY4IOLyBBNg8hjqIk/VC1Mi7l0sjYdc+D9qB0Cewz3ze9UqgYQXjCh6ZqKdT5kwbEWpLQLCk1NpwkbZzc1oPqT7NFCtKWGCtyyuw5jQ9/9bwKS0g9pF1g2dIcOwA8aSlQ2GWmuO+Jga2USZue+MFRr4v3oJRooDaXnFi3Ef0LxOhJ29qIwc59fZiFEtMeUV9jBbsMjHfxbr6AoCzZmio7aCh9KvJLb2R7OzZSdPOYmCdh2VoKpVHqhovewuKP5I1xhTIqc9U04kJvsV+1evwjaT5JbDyeoQJVk2WXJRy0YyI8m1qQITBYxLiUvt3lKqkPFj/zM9t55iuYb2nsSw+F9IYpAw7spwki9NYMPQjINaAO4aBAlW6rOWS0eq3LM/l6m55qWvxgyrmIESgnV9gC/bw==", "n": 60000}}}, IDC = "ver_tbp_ch02_s1-1";
 if(!VER || !Object.keys(VER).length) return;
 var b64 = function(t){ var b=atob(t), a=new Uint8Array(b.length);
   for(var i=0;i<b.length;i++) a[i]=b.charCodeAt(i); return a; };
@@ -974,11 +975,11 @@ window.deverrouiller = function(){
 })();
 </script>
 
-<header class="bar"><div class="in"><span class="lg">Terminale bac pro</span><nav class="fil"><span class="sep">&rsaquo;</span><span>Mathématiques</span><span class="sep">&rsaquo;</span><span>Suites arithmétiques</span><span class="sep">&rsaquo;</span><span>Séance 1</span></nav><span class="qui">Mme Talbaut</span></div></header><header class="tete">
+<header class="bar"><div class="in"><span class="lg">Terminale bac pro</span><nav class="fil"><span class="sep">&rsaquo;</span><span>Mathématiques</span><span class="sep">&rsaquo;</span><span>Suites arithmétiques - Rappel de 1re</span><span class="sep">&rsaquo;</span><span>Séance 1</span></nav><span class="qui">Mme Talbaut</span></div></header><header class="tete">
   <div class="wrap" style="padding-bottom:0">
     <p class="kick">Terminale bac pro · Mathématiques · M<sup>me</sup> Talbaut · TMCVA2</p>
     <h1>Rappels et validation des acquis</h1>
-    <p class="sub">Chapitre 2 · Suites arithmétiques - Séquence 1, séance 1</p>
+    <p class="sub">Chapitre 2 · Suites arithmétiques - Rappel de 1re - Séquence 1, séance 1</p>
     <div class="ident">
       <div><label for="nom">Nom</label><input type="text" id="nom" autocomplete="off" spellcheck="false"></div>
       <div><label for="prenom">Prénom</label><input type="text" id="prenom" autocomplete="off" spellcheck="false"></div>
@@ -986,7 +987,7 @@ window.deverrouiller = function(){
   </div>
 </header>
 
-<div class="wrap"><div class="sban" style="--c:#3a6ea5"><div class="n"><span class="lib">SÉANCE</span><span class="chiffre">1</span></div><div class="t"><p class="fil">Chapitre 2 &rsaquo; Suites arithmétiques</p><p class="t1">Rappels et validation des acquis</p></div></div>
+<div class="wrap"><div class="sban" style="--c:#3a6ea5"><div class="n"><span class="lib">SÉANCE</span><span class="chiffre">1</span></div><div class="t"><p class="fil">Chapitre 2 &rsaquo; Suites arithmétiques - Rappel de 1re</p><p class="t1">Rappels et validation des acquis</p></div></div>
   <section class="pg"><div class="ong cons"><span class="lb">Consignes</span><p class="cons-t">Pour chacune de vos réponses :</p><ul><li><b>Écrire</b> les calculs et les résultats.</li><li><b>Répondre</b> aux questions en écrivant une phrase réponse.</li></ul></div></section>
 <section class="ress" aria-label="Ressources"><div class="ress-h"><span class="ress-t">Ressources</span></div><div class="tw-b"><button type="button" class="tw-o" data-tw="cours">Rappels de première &middot; Les suites numériques et arithmétiques</button></div><script type="text/html" data-tw="cours"><!doctype html><html lang="fr"><head>
 <meta charset="utf-8">
